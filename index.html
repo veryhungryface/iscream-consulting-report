@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>컨설팅 보고서 | 아이쌤지피티 제품 방향 제안</title>
+  <meta name="description" content="아이쌤지피티를 챗봇이 아닌 교사 업무 운영체제로 재정의하기 위한 컨설팅 보고서" />
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --surface: #fffcf6;
+      --surface-strong: #fffaf1;
+      --ink: #1f2d3d;
+      --ink-soft: #49586a;
+      --line: #e5dbc9;
+      --accent: #df7f1f;
+      --accent-strong: #b35f11;
+      --accent-soft: #fff1e2;
+      --ok: #146c54;
+      --warning: #8d3b09;
+      --focus: #0b5bd3;
+      --shadow: 0 10px 24px rgba(26, 33, 44, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 0% 0%, #fff6ea 0%, transparent 60%),
+        radial-gradient(1000px 500px at 100% 0%, #f9efe1 0%, transparent 58%),
+        var(--bg);
+      font-family: "Pretendard", "SUIT", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.72;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 12px;
+      width: auto;
+      height: auto;
+      padding: 8px 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      z-index: 999;
+    }
+
+    .shell {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    .report-head {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #fffaf2, #fffefb);
+      box-shadow: var(--shadow);
+      padding: 28px clamp(18px, 3.2vw, 38px);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.56rem, 3.8vw, 2.45rem);
+      line-height: 1.27;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 14px 0 20px;
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      max-width: 75ch;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border: 1px solid #efcfaa;
+      background: var(--accent-soft);
+      color: #6b3a0b;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero-takeaways {
+      display: grid;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 1px solid #e9c89e;
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      background: #fff7ea;
+      color: #5d3710;
+    }
+
+    .hero-takeaways p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.62;
+    }
+
+    .hero-takeaways strong {
+      color: #7a430c;
+    }
+
+    .hero-visual {
+      margin: 22px 0 0;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fffdf8;
+      box-shadow: 0 8px 20px rgba(31, 45, 61, 0.07);
+    }
+
+    .hero-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .hero-visual figcaption {
+      margin-top: 8px;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 252, 246, 0.94);
+      backdrop-filter: blur(4px);
+      padding: 14px;
+    }
+
+    .toc h2 {
+      margin: 4px 2px 10px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .toc ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+      border: 1px solid transparent;
+    }
+
+    .toc a:hover {
+      border-color: var(--line);
+      color: var(--ink);
+      background: #fffdf8;
+    }
+
+    .toc a.active {
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      border-color: #efc391;
+      font-weight: 700;
+    }
+
+    .content {
+      display: grid;
+      gap: 16px;
+    }
+
+    section.card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: clip;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 22px 10px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.17rem, 2.3vw, 1.45rem);
+      line-height: 1.34;
+    }
+
+    .section-toggle {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-toggle:hover {
+      color: var(--ink);
+      border-color: #d8c6ae;
+    }
+
+    .body {
+      padding: 2px 22px 24px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .summary-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fffefa;
+    }
+
+    .summary-item h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+
+    .summary-item p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
+      letter-spacing: 0.03em;
+      color: var(--accent-strong);
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .callout {
+      margin-top: 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #6f3d0e;
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 620px;
+      background: #fff;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid #ebe0cf;
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: #fff8ec;
+      color: #5f3a14;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .timeline {
+      margin: 8px 0 0;
+      display: grid;
+      gap: 12px;
+      position: relative;
+    }
+
+    .case {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fffefb;
+      position: relative;
+    }
+
+    .case h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.42;
+    }
+
+    .rank {
+      margin: 8px 0 10px;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    .case ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-soft);
+    }
+
+    .case li + li {
+      margin-top: 5px;
+    }
+
+    .voices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .voice {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fffefa;
+    }
+
+    .voice h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+    }
+
+    .voice p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .voice p + p {
+      margin-top: 8px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pillar {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fffefa;
+    }
+
+    .pillar h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .pillar ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .notes {
+      display: grid;
+      gap: 10px;
+    }
+
+    .note {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 12px;
+    }
+
+    .note h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+
+    .note p,
+    .note li {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.93rem;
+    }
+
+    .note ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .note li + li {
+      margin-top: 5px;
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .phase {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fffefa;
+    }
+
+    .phase h3 {
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: #eff4fb;
+      color: #1d4f91;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .phase ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .phase li + li {
+      margin-top: 4px;
+    }
+
+    .final-lines {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .line {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      background: #fff7ea;
+      color: #6a3c0f;
+    }
+
+    .line:nth-child(2) {
+      background: #edf4ff;
+      color: #224a7e;
+    }
+
+    .line:nth-child(3) {
+      background: #edf8f1;
+      color: #1c5a43;
+    }
+
+    .meta {
+      margin-top: 14px;
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+    }
+
+    footer {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      text-align: right;
+      padding: 0 4px;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        top: 0;
+        z-index: 10;
+      }
+
+      .toc ul {
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        white-space: nowrap;
+      }
+
+      .toc a {
+        font-size: 0.88rem;
+      }
+
+      .voices,
+      .pillars,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        padding: 16px 16px 8px;
+      }
+
+      .body {
+        padding: 2px 16px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <div class="shell">
+    <header class="report-head" id="top">
+      <p class="eyebrow">Consulting Report · 2026</p>
+      <h1>아이쌤지피티를 챗봇이 아니라<br>교사 업무 운영체제로 다시 보기</h1>
+      <p class="hero-sub">
+        본 문서는 기존 Notion 브리프를 기반으로, 아이쌤지피티의 현재 성능 검증 결과와 현장 피드백을
+        제품 전략 관점에서 재정렬한 제안서입니다. 결론은 단순 기능 추가가 아니라
+        <strong>비전 재정의·워크스페이스 전환·실전 검증 체계화</strong>입니다.
+      </p>
+      <div class="chip-row" aria-label="핵심 프레임">
+        <span class="chip">Vision: 교육 솔루션 회사로 확장</span>
+        <span class="chip">Product: 챗봇 → 업무 운영체제</span>
+        <span class="chip">Execution: 현장형 반복 검증</span>
+      </div>
+      <div class="hero-takeaways" aria-label="핵심 결론 3줄">
+        <p><strong>① 비전</strong> — 아이쌤지피티는 교사용 챗봇이 아니라 교육 문제 해결 플랫폼이어야 합니다.</p>
+        <p><strong>② 제품</strong> — 교사의 실제 업무 흐름을 따라가는 워크스페이스·편집기 구조가 필요합니다.</p>
+        <p><strong>③ 실행</strong> — 파일 파싱, 실패 복구, 현장 검증 체계를 먼저 안정화해야 합니다.</p>
+      </div>
+      <figure class="hero-visual">
+        <img src="images/landing-infographic.png" alt="교사 업무 운영체제로의 전환 인포그래픽: 현장 입력, AI 업무 워크스페이스, 산출 가치로 이어지는 전략 흐름" width="1600" height="900" loading="eager" />
+        <figcaption>교사 업무 흐름을 입력·워크스페이스·산출 가치로 재구성한 랜딩 인포그래픽</figcaption>
+      </figure>
+    </header>
+
+    <div class="layout">
+      <aside class="toc" aria-label="목차">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="#summary">Executive Summary</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#voices">User Voices</a></li>
+          <li><a href="#strategy">Strategy</a></li>
+          <li><a href="#technical">Technical Notes</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </aside>
+
+      <main id="main-content" class="content">
+        <section class="card" id="summary" aria-labelledby="summary-title">
+          <div class="section-head">
+            <h2 id="summary-title">Executive Summary</h2>
+          </div>
+          <div class="body">
+            <div class="summary-grid">
+              <article class="summary-item">
+                <span class="label">진단 1</span>
+                <h3>비전 정의가 제품 경험에 충분히 반영되지 않음</h3>
+                <p>
+                  현재 인상은 "교사용 챗봇"에 가깝습니다. 그러나 시장 기회는 공교육·사교육·내부교육·교육컨설팅·인사개선까지
+                  포괄하는 "교육 문제 해결 회사"에 있습니다.
+                </p>
+              </article>
+
+              <article class="summary-item">
+                <span class="label">진단 2</span>
+                <h3>생산성 목표와 UI 구조가 불일치</h3>
+                <p>
+                  챗GPT형 단일 채팅 레이아웃은 교사의 실제 흐름(공문 수신, 파일 분류, 편집, 제출)을 온전히 담기 어렵습니다.
+                  워크스페이스·탐색기·편집기 중심 구조로의 전환이 필요합니다.
+                </p>
+              </article>
+
+              <article class="summary-item">
+                <span class="label">진단 3</span>
+                <h3>핵심 신뢰 포인트: 실패 대응과 안정성</h3>
+                <p>
+                  다수 검증에서 파일 파싱 실패, 반복 응답, 대안 경로 부재가 확인되었습니다.
+                  교실/행정 업무 맥락에서 "실패했을 때 다음 행동"을 제공하지 않으면 채택이 멈춥니다.
+                </p>
+              </article>
+
+              <article class="summary-item">
+                <span class="label">진단 4</span>
+                <h3>아이스크림 고유 자산의 구조적 결합 부족</h3>
+                <p>
+                  20년 콘텐츠, 학생 데이터, 교사 설득력, 기획/마케팅 역량은 강력한 진입장벽입니다.
+                  그러나 현재 경험에서는 이 차별 자산이 체계적으로 드러나지 않습니다.
+                </p>
+              </article>
+            </div>
+
+            <p class="callout">
+              핵심 메시지: "좋은 기능을 더 붙이는 전략"보다 먼저,
+              <strong>무엇에 자신 있는 회사인지(비전)</strong>와
+              <strong>교사 업무 흐름에 맞는 제품 구조(UIUX)</strong>를 재정렬해야 합니다.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="evidence" aria-labelledby="evidence-title">
+          <div class="section-head">
+            <h2 id="evidence-title">Evidence: 검증 설계와 5개 테스트 결과</h2>
+            <button class="section-toggle" type="button" data-target="evidence-body" aria-expanded="true">섹션 접기</button>
+          </div>
+          <div class="body" id="evidence-body">
+            <div class="table-wrap" role="region" aria-label="검증 대상 프로필">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">프로필</th>
+                    <th scope="col">AI 활용도/업무 맥락</th>
+                    <th scope="col">검증 의의</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>초등</td>
+                    <td>40세 남, 15년차</td>
+                    <td>AI 활용 능통, 업무경험 다수</td>
+                    <td>고난도 실무 기준에서 성능 측정</td>
+                  </tr>
+                  <tr>
+                    <td>중학교</td>
+                    <td>29세 여, 5년차</td>
+                    <td>AI 활용 능통, 업무경험 낮음</td>
+                    <td>학습 곡선/기능 접근성 평가</td>
+                  </tr>
+                  <tr>
+                    <td>고등</td>
+                    <td>45세 여, 23년차</td>
+                    <td>AI 활용 낮음, 업무경험 다수</td>
+                    <td>보수적 사용자 관점의 신뢰성 평가</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="timeline" aria-label="검증 케이스 타임라인">
+              <article class="case">
+                <h3>검증 1. 출장요청 공문/명단 재작성</h3>
+                <p class="rank">순위: Claude Opus 4.7 &gt; ChatGPT 5.5(높음) &gt; 아이쌤지피티 &gt; 타임리지피티</p>
+                <ul>
+                  <li>자연어 의도 파악 실패: "성남화랑초 소속은 필요없어"를 단순 문자열 삭제로 오해.</li>
+                  <li>한국 학교 행정 맥락 이해 부족.</li>
+                  <li>스크린샷으로 오류를 설명하고 싶어도 업로드/시각 피드백 경로가 약함.</li>
+                </ul>
+              </article>
+
+              <article class="case">
+                <h3>검증 2. 생명존중주간 운영 결과보고서</h3>
+                <p class="rank">순위: ChatGPT &gt; Claude &gt; 타임리지피티 &gt; 아이쌤지피티</p>
+                <ul>
+                  <li>첨부 파일 인용 정확도 저하.</li>
+                  <li>산출물에 불필요한 마크다운/챗봇 문구 잔존.</li>
+                  <li>교사가 읽고 판단하고 삭제하는 후처리 비용 발생.</li>
+                </ul>
+              </article>
+
+              <article class="case">
+                <h3>검증 3. 75개 학교 공개수업 통합지도안</h3>
+                <p class="rank">순위: ChatGPT &gt; Claude &gt; 타임리지피티, 아이쌤지피티 실패</p>
+                <ul>
+                  <li>채팅과 스튜디오 아키텍처 분리로 흐름 단절.</li>
+                  <li>스튜디오 진입 실패 시 대안 경로 없음.</li>
+                  <li>업로드 파일 파싱 실패.</li>
+                </ul>
+              </article>
+
+              <article class="case">
+                <h3>검증 4. 학교폭력예방교사 승진가산점 계획서</h3>
+                <p class="rank">순위: 사용자 직접 작성 &gt; ChatGPT &gt; Claude Code &gt; 타임리지피티, 아이쌤 실패</p>
+                <ul>
+                  <li>프롬프트 이해도 저하.</li>
+                  <li>문제 상황 발생 시 대응 경로가 명확하지 않음.</li>
+                  <li>결과적으로 사용자가 수동 작업으로 복귀.</li>
+                </ul>
+              </article>
+
+              <article class="case">
+                <h3>검증 5. 학생맞춤통합지원 회의자료</h3>
+                <p class="rank">순위: Claude &gt; ChatGPT &gt; 타임리, 아이쌤 실패</p>
+                <ul>
+                  <li>업로드 파일 파싱 실패가 반복.</li>
+                  <li>실패 시 대안 제안 부재.</li>
+                  <li>동일 응답 반복으로 신뢰 급감.</li>
+                </ul>
+              </article>
+            </div>
+
+            <p class="callout">
+              관찰된 공통 원인: "모델 지능"보다도 <strong>업무 맥락 이해 + 실패 복구 UX + 워크플로우 연결성</strong>이 실제 만족도를 좌우했습니다.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="voices" aria-labelledby="voices-title">
+          <div class="section-head">
+            <h2 id="voices-title">User Voices: 초·중·고 교사 피드백</h2>
+          </div>
+          <div class="body">
+            <div class="voices">
+              <article class="voice">
+                <h3>초등 교사 (실무 고밀도 사용자)</h3>
+                <p>
+                  "의도를 제대로 읽어야 하는 행정 문서에서 자주 어긋났다. 파일 파싱 실패나 진입 실패가 나면
+                  그다음 행동이 없어 결국 사람이 다시 한다."
+                </p>
+                <p>
+                  핵심 요구: 행정 맥락 이해, 업로드 안정성, 실패 대응 루트, 시각 피드백 수용.
+                </p>
+              </article>
+
+              <article class="voice">
+                <h3>중학교 교사 (활용도 높고 탐색적)</h3>
+                <p>
+                  "HWP Studio는 만족스럽지만 기능이 분리되어 모르면 못 쓴다. 채팅에서 업무경감/스튜디오로 자연스럽게 이어져야 한다."
+                </p>
+                <p>
+                  핵심 요구: 캘린더-알림-채팅 연결, 작업 기록 연속성, 생활밀착형 비서 경험.
+                </p>
+              </article>
+
+              <article class="voice">
+                <h3>고등 교사 (보수적·안정성 중시)</h3>
+                <p>
+                  "기본 명령도 의도대로 되지 않아 오히려 일이 늘었다. 결국 사용을 포기했다."
+                </p>
+                <p>
+                  핵심 요구: 목적별 프리셋, 기본 동작 신뢰성, 예측 가능한 결과.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="strategy" aria-labelledby="strategy-title">
+          <div class="section-head">
+            <h2 id="strategy-title">Strategy: 제품·시장·운영 방향</h2>
+            <button class="section-toggle" type="button" data-target="strategy-body" aria-expanded="true">섹션 접기</button>
+          </div>
+          <div class="body" id="strategy-body">
+            <div class="pillars">
+              <article class="pillar">
+                <h3>1) 제품 방향: 챗봇에서 업무 운영체제로</h3>
+                <ul>
+                  <li>교사 흐름 기준 IA 재설계: 공문 수신 → 분류/저장 → 편집/가공 → 제출.</li>
+                  <li>탐색기 + 편집기 + AI 조력자(플로팅/인라인) 동시 제공.</li>
+                  <li>채팅·HWP Studio·업무경감 메뉴를 하나의 작업 컨텍스트로 통합.</li>
+                </ul>
+              </article>
+
+              <article class="pillar">
+                <h3>2) 차별화: 콘텐츠·데이터·설득력 결합</h3>
+                <ul>
+                  <li>20년 콘텐츠 자산과 학생 데이터 기반 인사이트를 결과물에 반영.</li>
+                  <li>"정답 생성"보다 "교사가 확신할 수 있는 근거"를 제공.</li>
+                  <li>교직 문화/학급 운영 맥락이 반영된 템플릿·가이드 강화.</li>
+                </ul>
+              </article>
+
+              <article class="pillar">
+                <h3>3) 가격/타깃: 개인 구독보다 학교 단위 B2B 중심</h3>
+                <ul>
+                  <li>월정액 + 사용량(토큰) 혼합 모델 검토.</li>
+                  <li>20~30대 교사를 초기 확산군으로, 학교 단체 구매로 확장.</li>
+                  <li>외화 AI 구독 부담이 큰 사용자군을 명확히 겨냥.</li>
+                </ul>
+              </article>
+
+              <article class="pillar">
+                <h3>4) 생태계: AI Box/API 외부 확장</h3>
+                <ul>
+                  <li>내부 기능 완성도와 병행해 API 생태계 가능성 검토.</li>
+                  <li>외부 개발자가 교사 업무 플러그인을 만들 수 있는 구조 모색.</li>
+                  <li>폐쇄형 제품이 아닌 "교육 업무 플랫폼"으로 확장.</li>
+                </ul>
+              </article>
+            </div>
+
+            <p class="callout">
+              전략 우선순위는 "더 많은 기능"이 아니라
+              <strong>워크플로우 연결성 · 안정성 · 차별자산 체화</strong>입니다.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="technical" aria-labelledby="technical-title">
+          <div class="section-head">
+            <h2 id="technical-title">Technical Notes: 스택 분석과 목업 방향</h2>
+            <button class="section-toggle" type="button" data-target="technical-body" aria-expanded="true">섹션 접기</button>
+          </div>
+          <div class="body" id="technical-body">
+            <div class="notes">
+              <article class="note">
+                <h3>기술스택 추정</h3>
+                <p>Next.js, React, Tailwind CSS, JavaScript, Axios, Zustand, PWA 기반으로 추정.</p>
+              </article>
+
+              <article class="note">
+                <h3>API 구조</h3>
+                <p>backend-api, chat-api, rag-api, tool-api 분리와 OAuth/token 기반 인증 흐름이 관찰됨.</p>
+              </article>
+
+              <article class="note">
+                <h3>로컬 목업 구현 제안</h3>
+                <ul>
+                  <li>원본 색감/자산 수집 후 React 컴포넌트 단위 재구성.</li>
+                  <li>로그인/채팅/API는 가짜 데이터로 대체해 UI 검증 속도 확보.</li>
+                  <li>핵심은 "인공지능 기반 워크스페이스" 정보구조 실험.</li>
+                </ul>
+              </article>
+
+              <article class="note">
+                <h3>UX 보완 포인트</h3>
+                <ul>
+                  <li>직관성 저하를 막기 위한 첫 실행 튜토리얼, 플로팅 도움말, 인라인 버튼 필요.</li>
+                  <li>실패 시 대체 경로(재시도, 수동편집 전환, 업로드 복구)를 명시적으로 제공.</li>
+                  <li>"의도 이해 실패"를 사용자에게 설명 가능한 오류 메시지로 전환.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="roadmap" aria-labelledby="roadmap-title">
+          <div class="section-head">
+            <h2 id="roadmap-title">Roadmap: 단기·중기·장기 실행안</h2>
+          </div>
+          <div class="body">
+            <div class="roadmap">
+              <article class="phase">
+                <h3><span class="tag">0-3개월</span> 단기: 신뢰 회복 스프린트</h3>
+                <ul>
+                  <li>파일 업로드/파싱 안정성 집중 개선, 실패 복구 UX 즉시 적용.</li>
+                  <li>행정 문서/보고서 생성 품질 기준선 재정의(불필요 문구 제거 포함).</li>
+                  <li>외부 교원 검증팀(유·중·고 3인) 구성, 건별 피드백 보상 체계 운영.</li>
+                </ul>
+              </article>
+
+              <article class="phase">
+                <h3><span class="tag">3-9개월</span> 중기: 워크스페이스 구조 전환</h3>
+                <ul>
+                  <li>채팅·스튜디오·업무경감을 통합하는 작업 컨텍스트 구축.</li>
+                  <li>캘린더-알림-작업 연결, 프롬프트 기록 연속성 지원.</li>
+                  <li>학교 단위 B2B 가격모델 파일럿 운영.</li>
+                </ul>
+              </article>
+
+              <article class="phase">
+                <h3><span class="tag">9-18개월</span> 장기: 교육 업무 플랫폼 확장</h3>
+                <ul>
+                  <li>PWA/설치형 시나리오와 로컬 드라이브 친화적 경험 검토.</li>
+                  <li>AI Box/API 개방 전략 수립, 외부 개발 생태계 실험.</li>
+                  <li>콘텐츠/데이터 기반 고신뢰 인사이트 제품군으로 확장.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="conclusion" aria-labelledby="conclusion-title">
+          <div class="section-head">
+            <h2 id="conclusion-title">Final CTA / Conclusion</h2>
+          </div>
+          <div class="body">
+            <p>
+              아이쌤지피티의 다음 단계는 "챗봇 경쟁"이 아니라,
+              교사의 실제 업무를 끝까지 책임지는 "운영체제 경쟁"입니다.
+            </p>
+
+            <div class="final-lines" aria-label="3줄 정리">
+              <div class="line">1. 비전: 우리는 교육 전반의 문제를 해결하는 회사인가?</div>
+              <div class="line">2. 워크스페이스: 교사 업무 흐름에 맞는 구조로 제품을 재설계했는가?</div>
+              <div class="line">3. 실전검증: 내부·외부 현장에서 반복 검증되는 운영 체계를 가졌는가?</div>
+            </div>
+
+            <p class="meta">기준 문서: 컨설팅 / 5.15 아이스크림 의견제안 (원본 브리프 기반 재구성)</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>Prepared for i-Scream Consulting · Updated 2026-05-15</footer>
+  </div>
+
+  <script>
+    (function () {
+      const links = Array.from(document.querySelectorAll('.toc a'));
+      if (links[0]) links[0].classList.add('active');
+      const sections = links
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const id = '#' + entry.target.id;
+              links.forEach((link) => {
+                const active = link.getAttribute('href') === id;
+                link.classList.toggle('active', active);
+                if (active) {
+                  link.setAttribute('aria-current', 'true');
+                } else {
+                  link.removeAttribute('aria-current');
+                }
+              });
+            });
+          },
+          {
+            rootMargin: '-35% 0px -52% 0px',
+            threshold: 0.01
+          }
+        );
+        sections.forEach((section) => observer.observe(section));
+      }
+
+      document.querySelectorAll('.section-toggle').forEach((button) => {
+        const targetId = button.getAttribute('data-target');
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        button.addEventListener('click', () => {
+          const isExpanded = button.getAttribute('aria-expanded') === 'true';
+          target.hidden = isExpanded;
+          button.setAttribute('aria-expanded', String(!isExpanded));
+          button.textContent = isExpanded ? '섹션 펼치기' : '섹션 접기';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
